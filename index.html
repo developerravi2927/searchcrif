@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craftoria - Handmade Elegance</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Cart Icon (used by fly-to-cart animation) -->
+  <div id="cart-icon" class="cart-icon" title="Cart">
+    <i class="fas fa-shopping-cart"></i>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="hero" data-aos="fade">
+    <h1 class="animate-text">Craftoria</h1>
+    <p>Elegant Handmade Crafts for Every Occasion</p>
+    <a href="#products" class="cta-btn">Explore Now</a>
+  </header>
+
+  <!-- TOPBAR: search + sort -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="search">
+        <i class="fas fa-search"></i>
+        <input id="searchInput" type="text" placeholder="Search products... (e.g., vase, basket)" />
+      </div>
+      <div class="sort">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="relevance">Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Rating: High to Low</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS + FILTERS -->
+  <section id="products">
+    <div class="layout">
+      <!-- Filters -->
+      <aside class="filters" data-aos="fade-right">
+        <h3>Filters</h3>
+
+        <div class="filter-block" id="categoryBlock">
+          <strong>Category</strong>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+
+        <div class="filter-block">
+          <strong>Price (₹)</strong>
+          <div class="range-wrap">
+            <input id="priceMin" type="range" min="0" max="2000" value="0" />
+            <input id="priceMax" type="range" min="0" max="2000" value="2000" />
+          </div>
+          <div class="price-labels">
+            <span>Min: ₹<span id="minVal">0</span></span>
+            <span>Max: ₹<span id="maxVal">2000</span></span>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <strong>Minimum Rating</strong>
+          <div class="rating-stars" id="ratingStars">
+            <span class="star" data-v="1">★</span>
+            <span class="star" data-v="2">★</span>
+            <span class="star" data-v="3">★</span>
+            <span class="star" data-v="4">★</span>
+            <span class="star" data-v="5">★</span>
+          </div>
+          <div class="rating-label">≥ <span id="ratingValue">0</span> ★</div>
+        </div>
+
+        <div class="filter-actions">
+          <button class="btn" id="clearFilters">Clear</button>
+          <button class="btn primary" id="applyFilters">Apply</button>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <div class="results-wrap">
+        <div class="results-head">
+          <div><strong id="resultCount">0</strong> items</div>
+        </div>
+        <div id="products-grid" class="grid products-container">
+          <!-- JS will render product cards here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Craftoria. All rights reserved.</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
